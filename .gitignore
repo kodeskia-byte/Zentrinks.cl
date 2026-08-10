@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Local databases & logs
+*.db
+*.sqlite3
+*.log
+stderr.log
+wsgi_error.log
+
+# IDE / local
+.history/
+.idea/
+.vscode/
+tmp/
+.DS_Store
+Thumbs.db
+
+# Flask / migrations runtime
+instance/

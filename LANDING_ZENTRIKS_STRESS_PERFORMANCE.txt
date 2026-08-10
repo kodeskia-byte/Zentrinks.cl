@@ -1,0 +1,284 @@
+================================================================================
+BRIEF — PÁGINA COMERCIAL PRINCIPAL
+Producto: Zentriks / Zentrik Performance
+Tema: Pruebas de stress y performance
+Marca: Kodesk
+================================================================================
+Uso: guía de contenido y estructura para diseñar/desarrollar la landing
+comercial principal. Lenguaje de negocio (no jerga técnica pesada).
+
+
+--------------------------------------------------------------------------------
+1. OBJETIVO DE LA PÁGINA
+--------------------------------------------------------------------------------
+- Explicar en segundos qué es Zentriks y por qué sirve para vender/validar
+  capacidad bajo carga.
+- Posicionar Zentrik Performance como la herramienta de pruebas de stress
+  y performance con evidencia en vivo (Live Room).
+- Convertir: pedir demo / entrar al portal comercial / agendar reunión.
+- Público: gerencias, TI, operaciones, y equipo comercial Kodesk.
+
+
+--------------------------------------------------------------------------------
+2. PROMESA CENTRAL (mensaje único)
+--------------------------------------------------------------------------------
+Zentriks demuestra si tu plataforma aguanta el pico — con usuarios virtuales,
+carga controlada y evidencia en vivo para decidir capacity con certeza.
+
+Tagline corto (elige uno):
+A) "Stress testing con evidencia en vivo."
+B) "Pruebas de performance que el cliente puede ver."
+C) "Sabemos hasta dónde aguanta tu sistema."
+D) "De la duda de capacity a la prueba en sala."
+
+
+--------------------------------------------------------------------------------
+3. MARCA Y NOMBRES
+--------------------------------------------------------------------------------
+- Marca paraguas / producto web: Zentriks
+- Solución hero de esta página: Zentrik Performance
+- Empresa: Kodesk
+- Sala en vivo: Stress Live Room (o Live Room)
+- No mezclar con ZentrikWeb / ZentrikMobile en el hero (pueden ir como
+  "también ofrecemos" más abajo, sin competir con el mensaje principal).
+
+Acento visual sugerido: azul producto #1B17FF
+Tono: profesional, claro, comercial; metáforas simples (viaje del usuario,
+escalera de carga, estadio que se llena).
+
+
+--------------------------------------------------------------------------------
+4. ESTRUCTURA SUGERIDA DE LA LANDING
+--------------------------------------------------------------------------------
+
+[SECCIÓN 0 — NAV]
+- Logo Kodesk / wordmark Zentriks
+- Links: Producto | Cómo funciona | Evidencia | Casos | Contacto
+- CTA primario: "Solicitar demo" o "Entrar al portal"
+
+[SECCIÓN 1 — HERO]
+Job: una sola idea + conversión.
+Contenido:
+- Brand grande: Zentriks
+- Headline (1 línea):
+  "Pruebas de stress que demuestran si tu plataforma aguanta el pico."
+- Apoyo (1 frase):
+  "Zentrik Performance simula miles de usuarios virtuales, mide saturación
+   y deja evidencia en vivo para vender y decidir capacity."
+- CTAs:
+  Primario → Solicitar demo / Portal comercial
+  Secundario → Ver cómo funciona
+- Visual dominante: sala de prueba / consola / Live Room (full-bleed).
+  Evitar badges flotantes, stats strips y cards en el hero.
+
+[SECCIÓN 2 — EL PROBLEMA]
+Job: empatía con el dolor del cliente.
+Headline: "El pico no avisa. La duda sí cuesta."
+Puntos:
+- Campañas, inscripciones, pagos o aperturas concentran demanda en minutos.
+- “En staging anduvo” no garantiza el horario punta.
+- Sin evidencia compartida, la reunión se llena de opiniones.
+Cierre de sección:
+  "Zentriks convierte esa incertidumbre en una prueba visible."
+
+[SECCIÓN 3 — LA SOLUCIÓN]
+Job: qué es Zentrik Performance.
+Headline: "Usuarios virtuales que recorren tu flujo crítico."
+Cuerpo:
+  Un Usuario virtual hace el mismo recorrido que una persona real:
+  abrir · entrar · elegir · pagar/guardar · salir.
+  En cada paso espera, actúa, verifica una señal en pantalla y mide el tiempo.
+  Si algo falla, captura evidencia.
+Bullets cortos:
+- Misión = journey del negocio
+- Pasos encadenados con cronómetro
+- Foto del momento del problema
+- Reporte del viaje completo
+
+[SECCIÓN 4 — TIPOS DE CARGA / STRESS]
+Job: mostrar que no es “un solo tipo de prueba”.
+Headline: "La presión que necesitas, controlada."
+Perfiles:
+1) Carga escalonada — como subir peldaños (ideal para hallar el quiebre).
+2) Carga constante — ritmo sostenido (horario punta largo).
+3) Carga de pico — golpe fuerte en poco tiempo (aperturas / peaking).
+4) Carga en rampa — subida suave (ver degradación gradual).
+Nota comercial:
+  Los volúmenes se acuerdan por cliente. Ejemplo de narrativa:
+  en ~10 minutos se puede escalar presión (ej. 4.000 → 8.000 → 16.000)
+  de forma medible. No prometer un número fijo como garantía universal.
+
+[SECCIÓN 5 — INFRAESTRUCTURA (simple)]
+Job: credibilidad técnica sin abrumar.
+Headline: "Tráfico realista desde la nube."
+Mensaje:
+  Hasta ~100 sondas en AWS generan tráfico controlado hacia tu sistema
+  (Chile u otro cloud). Simulan concurrencia sin saturar la oficina del cliente.
+Puntos:
+- Origen AWS
+- Destino data center / cloud del cliente
+- Escenario nube → nube cuando aplica
+
+[SECCIÓN 6 — LIVE ROOM (diferenciador)]
+Job: el “por qué nosotros” visual.
+Headline: "La prueba se ve en vivo — no al día siguiente."
+Beneficios:
+- Evidencia en tiempo real (estados, cargas, capturas)
+- Sala compartida cliente + Kodesk
+- Comentarios por escalón de carga
+- Cronómetro por paso del journey
+- Control operativo durante la sesión
+CTA: "Ver simulación Live Room" (demo comercial)
+
+[SECCIÓN 7 — CICLO COMERCIAL]
+Job: cómo se vende / se entrega.
+Headline: "Del diagnóstico a la evidencia, en un ciclo claro."
+Pasos:
+1) Factibilidad / entendimiento del flujo crítico
+2) Plan de carga (perfil + volúmenes)
+3) Prueba de stress / performance
+4) Análisis (opcional cruce con observabilidad, ej. New Relic)
+5) Entrega: hallazgos accionables + evidencias
+
+[SECCIÓN 8 — PARA QUIÉN]
+Job: segmentación rápida.
+- E-commerce y checkout bajo campañas
+- Portales de inscripción / educación
+- Banca y pagos en horarios pico
+- Sistemas críticos con SLA de disponibilidad
+- Equipos que deben justificar inversión en capacity
+
+[SECCIÓN 9 — PRUEBA SOCIAL / CASOS (placeholders)]
+Job: confianza.
+Usar 2–3 casos cortos estilo:
+- Contexto del negocio
+- Qué se probó (journey + tipo de carga)
+- Qué se encontró
+- Qué decidió el cliente
+(No inventar logos; usar casos reales Kodesk o anonimizados.)
+
+[SECCIÓN 10 — FAQ (corto)]
+Q: ¿Es lo mismo que monitoreo sintético?
+A: No. El monitoreo ve disponibilidad continua; Zentrik Performance
+   genera demanda alta a propósito para hallar límites.
+
+Q: ¿Rompe producción?
+A: Se planifica ventana, perfiles y límites. El objetivo es aprender
+   con control, no improvisar caos.
+
+Q: ¿Qué entregamos?
+A: Sesión Live Room, evidencias (capturas/métricas) y lectura comercial
+   de dónde se degrada o quiebra el flujo.
+
+Q: ¿Se integra con observabilidad?
+A: Sí, se puede cruzar la señal externa de stress con APM/infra
+   (ej. New Relic) para explicar la causa interna.
+
+[SECCIÓN 11 — CIERRE / CTA]
+Headline: "Lista la prueba. Falta agendarla."
+Apoyo: "Entra al portal comercial o pide una demo de Zentrik Performance."
+CTAs:
+- Primario: Solicitar demo
+- Secundario: Portal comercial (/ventas)
+Footer: Zentriks by Kodesk · stress & performance
+
+
+--------------------------------------------------------------------------------
+5. COPY LISTO PARA PEGAR (ES)
+--------------------------------------------------------------------------------
+
+HERO
+Brand: Zentriks
+H1: Pruebas de stress que demuestran si tu plataforma aguanta el pico.
+H2: Zentrik Performance simula miles de usuarios virtuales, mide saturación
+    y deja evidencia en vivo para vender capacity con certeza.
+CTA1: Solicitar demo
+CTA2: Cómo funciona
+
+PROBLEMA
+H2: Cuando llega el pico, las opiniones no sirven.
+P: Campañas, pagos e inscripciones concentran demanda. Sin una prueba
+   controlada, capacity es una apuesta. Zentriks la convierte en evidencia.
+
+SOLUCIÓN
+H2: Un Usuario virtual. Tu journey real. Presión medible.
+P: Recorre el mismo camino que tus clientes. En cada paso mide tiempo,
+   valida señales y, si falla, deja foto del problema.
+
+LIVE ROOM
+H2: Stress Live Room: la sala donde se ve la verdad.
+P: Cliente y equipo miran la misma prueba mientras ocurre — cargas,
+   estados y capturas en una sola película.
+
+CIERRE
+H2: De la duda de capacity a la prueba en sala.
+CTA: Agendar demo Zentrik Performance
+
+
+--------------------------------------------------------------------------------
+6. SECCIONES QUE NO DEBEN IR EN EL HERO
+--------------------------------------------------------------------------------
+- Stats (usuarios, % uptime, “+N clientes”)
+- Grillas de logos
+- Agenda de la semana / eventos
+- Cards de productos secundarios
+- Badges flotantes sobre la imagen
+- Párrafos largos técnicos (APIs, pools, etc.)
+
+
+--------------------------------------------------------------------------------
+7. CTAs Y RUTAS (APP ACTUAL)
+--------------------------------------------------------------------------------
+- Portal comercial: /ventas
+- Hub Zentrik Performance: /ventas/zentrik-performance
+- Simulación Live Room: /ventas/zentrik-performance?sim=1
+- Login ventas: email dominio kodesk + password configurada
+- Operador Live Room (interno): /vista
+
+
+--------------------------------------------------------------------------------
+8. SEO / META (borrador)
+--------------------------------------------------------------------------------
+Title: Zentriks — Pruebas de stress y performance | Kodesk
+Description: Simula miles de usuarios virtuales, encuentra el punto de
+saturación y muestra la evidencia en vivo con Zentrik Performance.
+Keywords (opcionales): pruebas de stress, performance testing, capacity,
+usuarios virtuales, Live Room, Kodesk, Zentriks
+
+
+--------------------------------------------------------------------------------
+9. CHECKLIST DE DISEÑO (PARA QUIEN IMPLEMENTE)
+--------------------------------------------------------------------------------
+[ ] Brand Zentriks legible como señal principal del primer viewport
+[ ] Una sola composición en el hero (no “dashboard”)
+[ ] Imagen/video de producto o sala real (no solo gradiente abstracto)
+[ ] Tipografía expresiva (evitar Inter/Roboto/Arial por defecto)
+[ ] Acento #1B17FF; evitar look púrpura genérico de IA
+[ ] 2–3 motions sutiles (entrada hero, scroll reveal, acento de línea)
+[ ] Mobile: CTA y headline legibles sin scroll horizontal
+[ ] CTA secundario no compite visualmente con el primario
+[ ] Página en español (Chile); tono comercial Kodesk
+
+
+--------------------------------------------------------------------------------
+10. MÉTRICAS DE ÉXITO DE LA LANDING
+--------------------------------------------------------------------------------
+- Tiempo en página / scroll hasta Live Room
+- Clicks a “Solicitar demo” y “Portal comercial”
+- Clicks a simulación Live Room
+- Reuniones agendadas atribuidas a la landing
+
+
+--------------------------------------------------------------------------------
+11. NOTAS INTERNAS
+--------------------------------------------------------------------------------
+- Esta página es la cara comercial pública; el portal /ventas es el kit
+  de ventas (decks, demos, simulación).
+- No prometer volúmenes fijos universales; siempre “según escenario”.
+- SQLite/demo en Render free no es parte del mensaje comercial público.
+- GIFs pesados del Live Room pueden no estar en deploy; usar PNG/video
+  optimizado en la landing.
+
+================================================================================
+Fin del brief — LANDING_ZENTRIKS_STRESS_PERFORMANCE.txt
+================================================================================

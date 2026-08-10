@@ -1698,48 +1698,81 @@
 
       .panel-tabs { display: flex; width: 100%; }
       .live-room {
-        padding: 8px;
+        padding: 10px;
+        border-radius: 22px;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+        background:
+          linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+        box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      }
+      .sim-viewport,
+      .sim-canvas {
+        width: 100%;
+        height: auto;
+        transform: none;
         border-radius: 16px;
       }
-      .sim-viewport {
-        container-type: inline-size;
-        container-name: sim;
-        width: 100%;
-        overflow: hidden;
-        border-radius: 12px;
-        height: calc(480px * 100cqw / 920);
-      }
-      .sim-canvas {
-        width: 920px;
-        height: 480px;
-        transform: scale(calc(100cqw / 920));
-        transform-origin: top left;
-      }
       .console {
-        width: 920px;
-        height: 480px;
-        min-height: 480px;
-        grid-template-columns: 200px 1fr;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        grid-template-columns: 1fr;
+        border-radius: 16px;
+      }
+      .console-sidebar { display: none; }
+      .console-main { padding: 12px; }
+      .console-panels { min-height: 0; }
+      .console-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .console-top strong {
+        font-size: 12px;
+        line-height: 1.3;
+      }
+      .console-status { font-size: 10px; }
+      .metric-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .metric-card {
+        padding: 10px;
+        min-height: 0;
         border-radius: 12px;
       }
-      .console-sidebar {
-        display: block;
-        padding: 16px;
+      .metric-card span { font-size: 9px; }
+      .metric-card strong { font-size: 16px; margin-top: 4px; }
+      .metric-card em { font-size: 10px; }
+      .saturate-rail {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-top: 8px;
       }
-      .console-logo { margin-bottom: 18px; font-size: 13px; }
-      .console-menu button { padding: 8px 10px; font-size: 11px; }
-      .console-main { padding: 14px; }
-      .console-panels { min-height: 0; }
-      .metric-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-      .metric-card { padding: 10px; min-height: 72px; }
-      .metric-card strong { font-size: 18px; margin-top: 6px; }
-      .saturate-rail { grid-template-columns: 1.15fr .85fr; gap: 8px; margin-top: 8px; }
-      .chart-card, .platform-card { min-height: 170px; padding: 12px; }
-      .chart { height: 110px; }
-      .platform-stage { min-height: 110px; }
-      .evidence-grid { grid-template-columns: 1.1fr .9fr; }
-      .load-steps { grid-template-columns: repeat(5, 1fr); gap: 8px; }
-      .live-caption { position: static; margin: 10px 0 0; max-width: none; }
+      .chart-card {
+        min-height: 0;
+        padding: 10px 12px 12px;
+        border-radius: 12px;
+      }
+      .platform-card { display: none; }
+      .chart-header { margin-bottom: 8px; }
+      .chart-header strong { font-size: 11px; }
+      .chart-header span { font-size: 10px; }
+      .chart { height: 84px; gap: 3px; padding-top: 6px; }
+      .threshold-line span { font-size: 8px; top: -14px; }
+      .evidence-grid { grid-template-columns: 1fr; gap: 8px; }
+      .load-steps { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .live-caption {
+        position: static;
+        margin: 10px 0 0;
+        max-width: none;
+        padding: 10px 12px;
+        border-radius: 12px;
+      }
 
       .infra-map {
         min-height: auto;
@@ -1877,135 +1910,199 @@
       }
 
       .live-room {
-        margin-top: 22px;
-        padding: 6px;
-        border-radius: 14px;
+        margin-top: 24px;
+        padding: 8px;
+        border-radius: 20px;
+        max-width: 360px;
+        width: 100%;
       }
       .panel-tabs {
         display: flex;
         margin-bottom: 8px;
-        gap: 5px;
+        gap: 4px;
+        justify-content: flex-start;
       }
       .panel-tabs button {
-        padding: 8px 11px;
-        font-size: 11px;
-        min-height: 36px;
+        padding: 7px 10px;
+        font-size: 10px;
+        min-height: 32px;
+        border-radius: 999px;
       }
-      .sim-viewport {
-        height: calc(460px * 100cqw / 860);
-        border-radius: 10px;
-      }
+      .sim-viewport,
       .sim-canvas {
-        width: 860px;
-        height: 460px;
-        transform: scale(calc(100cqw / 860));
+        width: 100%;
+        height: auto;
+        transform: none;
+        border-radius: 14px;
       }
       .console {
-        width: 860px;
-        height: 460px;
-        min-height: 460px;
-        grid-template-columns: 180px 1fr;
-        border-radius: 10px;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        grid-template-columns: 1fr;
+        border-radius: 14px;
+        background:
+          radial-gradient(circle at 100% 0%, rgba(27,23,255,.18), transparent 40%),
+          #09090d;
       }
-      .console-sidebar { padding: 12px; }
-      .console-logo { margin-bottom: 12px; font-size: 12px; }
-      .console-menu { gap: 5px; }
-      .console-menu button { padding: 7px 8px; font-size: 10px; border-radius: 8px; }
-      .console-main { padding: 12px; }
+      .console-sidebar { display: none; }
+      .console-main { padding: 10px; }
       .console-top {
-        margin-bottom: 10px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
         gap: 8px;
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255,255,255,.06);
       }
-      .console-top strong { font-size: 13px; }
-      .console-status { font-size: 10px; }
+      .console-top strong {
+        font-size: 11px;
+        line-height: 1.25;
+        letter-spacing: -.01em;
+      }
+      .console-status {
+        font-size: 9px;
+        letter-spacing: .04em;
+        white-space: nowrap;
+      }
       .metric-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: 1fr 1fr;
         gap: 6px;
       }
       .metric-card {
-        padding: 8px;
-        min-height: 64px;
-        border-radius: 8px;
+        padding: 8px 9px;
+        min-height: 0;
+        border-radius: 10px;
+        background: rgba(255,255,255,.04);
       }
-      .metric-card span { font-size: 8px; }
-      .metric-card strong { font-size: 15px; margin-top: 4px; }
+      .metric-card span {
+        font-size: 8px;
+        letter-spacing: .08em;
+      }
+      .metric-card strong {
+        font-size: 15px;
+        margin-top: 3px;
+      }
       .metric-card em { font-size: 9px; }
       .saturate-rail {
-        grid-template-columns: 1.2fr .8fr;
-        gap: 6px;
+        grid-template-columns: 1fr;
+        gap: 0;
         margin-top: 6px;
       }
-      .chart-card,
-      .platform-card {
-        min-height: 150px;
+      .chart-card {
+        min-height: 0;
+        padding: 8px 10px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,.06);
+      }
+      .platform-card { display: none !important; }
+      .chart-header { margin-bottom: 6px; }
+      .chart-header strong { font-size: 10px; }
+      .chart-header span { font-size: 9px; }
+      .chart {
+        height: 72px;
+        gap: 2px;
+        padding-top: 4px;
+      }
+      .bar { border-radius: 3px 3px 0 0; }
+      .threshold-line { top: 22%; }
+      .threshold-line span {
+        font-size: 7px;
+        top: -12px;
+      }
+      .journey-fail { gap: 5px; }
+      .jf-step {
+        grid-template-columns: 28px minmax(0, 1fr) auto;
+        gap: 6px;
+        padding: 7px 8px;
+        border-radius: 8px;
+      }
+      .jf-step b { font-size: 10px; }
+      .jf-step strong { font-size: 11px; }
+      .jf-step small { display: none; }
+      .jf-badge { font-size: 8px; padding: 3px 5px; }
+      .jf-alert {
+        padding: 8px 10px;
+        margin-top: 4px;
+        border-radius: 8px;
+      }
+      .jf-alert strong { font-size: 10px; margin-bottom: 2px; }
+      .jf-alert span { font-size: 10px; line-height: 1.35; }
+      .load-steps {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+      }
+      .load-step {
+        padding: 8px 4px;
+        border-radius: 8px;
+      }
+      .load-step:nth-child(4),
+      .load-step:nth-child(5) { display: none; }
+      .load-step b { font-size: 8px; margin-bottom: 4px; }
+      .load-step strong { font-size: 12px; margin-bottom: 5px; }
+      .load-note {
+        font-size: 10px;
+        margin-top: 8px;
+        line-height: 1.35;
+      }
+      .evidence-grid { grid-template-columns: 1fr; gap: 6px; }
+      .evidence-shot { min-height: 110px; border-radius: 10px; }
+      .shot-body { padding: 10px; }
+      .shot-fail-box {
+        margin-top: 10px;
+        padding: 8px;
+        font-size: 10px;
+      }
+      .shot-stamp { font-size: 8px; padding: 4px 6px; }
+      .evidence-list { gap: 5px; }
+      .evidence-item {
+        padding: 7px 9px;
+        border-radius: 8px;
+      }
+      .evidence-item:nth-child(n+3) { display: none; }
+      .evidence-item strong { font-size: 11px; margin-bottom: 1px; }
+      .evidence-item span { font-size: 10px; }
+      .findings-board { gap: 6px; }
+      .finding {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 8px;
+        padding: 8px 9px;
+        border-radius: 10px;
+      }
+      .finding:nth-child(3) { display: none; }
+      .finding-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        font-size: 10px;
+      }
+      .finding strong { font-size: 11px; margin-bottom: 2px; }
+      .finding p {
+        font-size: 10px;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .finding-conclusion {
         padding: 10px;
         border-radius: 10px;
       }
-      .chart-header { margin-bottom: 10px; }
-      .chart-header strong { font-size: 12px; }
-      .chart { height: 95px; gap: 3px; padding-top: 8px; }
-      .platform-card header strong { font-size: 12px; }
-      .platform-stage { min-height: 95px; }
-      .platform-core {
-        width: 52px;
-        height: 52px;
-        font-size: 9px;
-        border-radius: 12px;
-      }
-      .journey-ticks { gap: 3px; margin-top: 8px; }
-      .journey-ticks span {
-        font-size: 9px;
-        padding: 5px 2px;
-        border-radius: 6px;
-      }
-      .jf-step {
-        grid-template-columns: 34px minmax(0, 1fr) auto;
-        gap: 8px;
-        padding: 8px 10px;
-      }
-      .jf-step strong { font-size: 12px; }
-      .jf-step small { font-size: 9px; }
-      .jf-badge { font-size: 9px; padding: 3px 6px; }
-      .jf-alert { padding: 10px; margin-top: 6px; }
-      .jf-alert strong { font-size: 11px; }
-      .jf-alert span { font-size: 10px; }
-      .load-steps {
-        grid-template-columns: repeat(5, 1fr);
-        gap: 6px;
-      }
-      .load-step { padding: 10px 6px; }
-      .load-step strong { font-size: 13px; margin-bottom: 6px; }
-      .load-note { font-size: 10px; margin-top: 10px; }
-      .evidence-grid { grid-template-columns: 1.1fr .9fr; gap: 8px; }
-      .evidence-shot { min-height: 150px; }
-      .evidence-item { padding: 8px 10px; }
-      .evidence-item strong { font-size: 11px; }
-      .evidence-item span { font-size: 10px; }
-      .finding {
-        grid-template-columns: 32px minmax(0, 1fr);
-        gap: 8px;
-        padding: 10px;
-      }
-      .finding-num {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
-        font-size: 11px;
-      }
-      .finding strong { font-size: 12px; }
-      .finding p { font-size: 10px; }
-      .finding-conclusion { padding: 12px; }
-      .finding-conclusion b { font-size: 12px; }
-      .finding-conclusion span { font-size: 11px; }
+      .finding-conclusion b { font-size: 11px; margin-bottom: 3px; }
+      .finding-conclusion span { font-size: 10px; line-height: 1.35; }
       .live-caption {
         position: static;
-        margin: 8px 0 0;
+        margin: 8px 0 2px;
         max-width: none;
-        padding: 10px 12px;
-        border-radius: 10px;
+        padding: 9px 11px;
+        border-radius: 12px;
+        background: rgba(4,4,7,.7);
       }
       .live-caption strong { font-size: 11px; }
-      .live-caption span { font-size: 10px; }
+      .live-caption span { font-size: 10px; line-height: 1.35; }
 
       .grid-3,
       .grid-4,
@@ -2141,26 +2238,17 @@
       .hero-intro h1 { font-size: 22px; }
       .mini-bullets { grid-template-columns: 1fr; }
       .panel-tabs button {
-        padding: 7px 9px;
+        padding: 6px 9px;
         font-size: 10px;
       }
-      .sim-viewport {
-        height: calc(440px * 100cqw / 820);
+      .live-room {
+        max-width: 340px;
+        padding: 7px;
+        border-radius: 18px;
       }
-      .sim-canvas {
-        width: 820px;
-        height: 440px;
-        transform: scale(calc(100cqw / 820));
-      }
-      .console {
-        width: 820px;
-        height: 440px;
-        min-height: 440px;
-        grid-template-columns: 168px 1fr;
-      }
+      .console-top strong { font-size: 10px; }
       .metric-card strong { font-size: 14px; }
-      .chart { height: 88px; }
-      .platform-stage { min-height: 88px; }
+      .chart { height: 64px; }
     }
   </style>
 </head>

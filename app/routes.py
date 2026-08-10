@@ -67,6 +67,12 @@ def contacto():
     return render_template("contacto.html", form=form), 400
 
 
+@main.route("/beneficios", methods=["GET"])
+def beneficios():
+    """Página dinámica: robot Zentrik + beneficios de stress testing."""
+    return render_template("beneficios.html")
+
+
 @main.route("/servicios", methods=["GET"])
 def servicios():
     form = ContactoForm()

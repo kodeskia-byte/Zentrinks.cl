@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="description" content="Beneficios de las pruebas de stress con Zentrik Performance: usuarios virtuales, evidencia en vivo y capacity con certeza." />
+  <title>Beneficios — Zentrik Performance | Zentriks</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050507;
+      --panel: rgba(255,255,255,.055);
+      --line: rgba(255,255,255,.12);
+      --text: #f7f7fb;
+      --muted: #a5a5b4;
+      --accent: #1B17FF;
+      --accent-2: #5c58ff;
+      --ok: #43e0a0;
+      --warn: #ffca61;
+      --danger: #ff5b73;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(27,23,255,.2), transparent 32%),
+        radial-gradient(circle at 90% 10%, rgba(255,91,115,.08), transparent 26%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 28px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(5,5,7,.78);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner {
+      min-height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .brand img { height: 34px; width: auto; mix-blend-mode: lighten; }
+    .nav-links { display: flex; gap: 16px; font-size: 13px; font-weight: 600; color: #bdbdca; }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 18px; border-radius: 12px; font-weight: 800; font-size: 13px;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #3a37ff); color: #fff;
+      box-shadow: 0 12px 28px rgba(27,23,255,.3);
+    }
+    .btn-ghost { border-color: var(--line); color: #e8e8f0; background: rgba(255,255,255,.03); }
+
+    .hero {
+      padding: 56px 0 28px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #c9c8ff; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before { content:""; width: 22px; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); }
+    h1 {
+      margin: 14px 0 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.02; letter-spacing: -.045em;
+    }
+    h1 em { font-style: normal; color: #9b99ff; }
+    .lead { margin: 16px 0 0; color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 42ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+    /* Robot */
+    .robot-stage {
+      position: relative;
+      min-height: 360px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(27,23,255,.25), transparent 45%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .robot {
+      width: min(240px, 70%);
+      aspect-ratio: 1;
+      position: relative;
+      animation: robotFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes robotFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .robot-head, .robot-body, .robot-eye, .robot-visor, .robot-arm, .robot-leg, .robot-antena {
+      position: absolute; background: #12131a; border: 2px solid rgba(255,255,255,.14);
+    }
+    .robot-head {
+      width: 54%; height: 34%; left: 23%; top: 12%;
+      border-radius: 22px 22px 16px 16px;
+      background: linear-gradient(160deg, #2a2d3d, #10121a);
+    }
+    .robot-visor {
+      left: 14%; right: 14%; top: 38%; height: 28%;
+      border-radius: 10px; border: 0;
+      background: linear-gradient(90deg, #1B17FF, #6b68ff);
+      box-shadow: 0 0 24px rgba(27,23,255,.55);
+      animation: visorPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes visorPulse {
+      0%,100% { filter: brightness(1); }
+      50% { filter: brightness(1.35); }
+    }
+    .robot-antena {
+      width: 6px; height: 18%; left: 48%; top: 0; border: 0;
+      background: #5c58ff; border-radius: 6px;
+    }
+    .robot-antena::after {
+      content:""; position: absolute; top: -8px; left: -4px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--ok); box-shadow: 0 0 14px rgba(67,224,160,.7);
+      animation: blink 1.4s ease-in-out infinite;
+    }
+    @keyframes blink { 50% { opacity: .35; } }
+    .robot-body {
+      width: 48%; height: 34%; left: 26%; top: 46%;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #1b1e2c, #0d0f16);
+    }
+    .robot-body::before {
+      content: "Z";
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px;
+      color: rgba(155,153,255,.9);
+    }
+    .robot-arm {
+      width: 12%; height: 28%; top: 48%; border-radius: 12px;
+      background: linear-gradient(180deg, #242736, #10131c);
+    }
+    .robot-arm.l { left: 10%; transform: rotate(12deg); animation: armL 2.8s ease-in-out infinite; }
+    .robot-arm.r { right: 10%; transform: rotate(-12deg); animation: armR 2.8s ease-in-out infinite; }
+    @keyframes armL { 50% { transform: rotate(-8deg) translateY(4px); } }
+    @keyframes armR { 50% { transform: rotate(8deg) translateY(4px); } }
+    .robot-leg {
+      width: 14%; height: 18%; top: 78%; border-radius: 10px;
+      background: #151824;
+    }
+    .robot-leg.l { left: 32%; }
+    .robot-leg.r { right: 32%; }
+    .robot-tag {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; gap: 8px;
+      font-size: 11px; color: #9a9aaa;
+    }
+    .robot-tag strong { color: #fff; font-family: 'Space Grotesk', sans-serif; }
+
+    /* Destruction scene */
+    .scene-section { padding: 40px 0 20px; }
+    .scene-card {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: 0 30px 70px rgba(0,0,0,.35);
+      overflow: hidden;
+    }
+    .scene-head {
+      display: flex; justify-content: space-between; gap: 12px; align-items: center;
+      margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .scene-head h2 {
+      margin: 0; font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(22px, 3.5vw, 32px); letter-spacing: -.03em;
+    }
+    .vu-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.35);
+      font-size: 12px; font-weight: 700;
+    }
+    .vu-chip b { font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #fff; }
+    .vu-chip.is-warn { border-color: rgba(255,202,97,.35); color: #ffe2a0; }
+    .vu-chip.is-critical { border-color: rgba(255,91,115,.45); color: #ffb0bc; }
+
+    .arena {
+      position: relative;
+      min-height: 360px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(255,91,115,.12), transparent 40%),
+        #09090d;
+      border: 1px solid rgba(255,255,255,.07);
+      overflow: hidden;
+      padding: 18px;
+    }
+    .arena.is-warn { box-shadow: inset 0 0 0 1px rgba(255,202,97,.2); }
+    .arena.is-critical {
+      box-shadow: inset 0 0 0 1px rgba(255,91,115,.3);
+      animation: arenaShake .45s ease;
+    }
+    @keyframes arenaShake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+
+    .racks {
+      position: absolute; inset: 18px 18px 70px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      align-content: end;
+    }
+    .rack {
+      height: 170px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: linear-gradient(180deg, #171925, #0b0c12);
+      position: relative;
+      overflow: hidden;
+      transition: transform .35s ease, filter .35s ease, border-color .35s ease;
+    }
+    .rack::before {
+      content: "";
+      position: absolute; inset: 10px;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.08) 0 8px,
+        transparent 8px 16px
+      );
+      opacity: .55;
+    }
+    .rack .led {
+      position: absolute; top: 10px; right: 10px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--ok); box-shadow: 0 0 10px rgba(67,224,160,.6);
+    }
+    .rack .label {
+      position: absolute; left: 10px; bottom: 10px;
+      font-size: 10px; color: #8a8a99; font-weight: 700; letter-spacing: .08em;
+    }
+    .rack.is-stress {
+      border-color: rgba(255,202,97,.4);
+      animation: rackBuzz .2s linear infinite;
+    }
+    .rack.is-stress .led { background: var(--warn); box-shadow: 0 0 10px rgba(255,202,97,.6); }
+    .rack.is-down {
+      border-color: rgba(255,91,115,.5);
+      transform: rotate(var(--tilt, 2deg)) translateY(18px) scale(.96);
+      filter: grayscale(.35) brightness(.75);
+      animation: rackFall .7s ease forwards;
+    }
+    .rack.is-down .led { background: var(--danger); box-shadow: 0 0 12px rgba(255,91,115,.7); }
+    @keyframes rackBuzz {
+      0%,100% { transform: translate(0,0); }
+      50% { transform: translate(1px, -1px); }
+    }
+    @keyframes rackFall {
+      to { transform: rotate(var(--tilt, 4deg)) translateY(28px) scale(.92); opacity: .72; }
+    }
+    .smoke {
+      position: absolute; left: 10%; right: 10%; bottom: 55px; height: 80px;
+      background: radial-gradient(ellipse at center, rgba(120,120,140,.35), transparent 70%);
+      opacity: 0; pointer-events: none;
+      transition: opacity .4s ease;
+    }
+    .arena.is-critical .smoke { opacity: 1; animation: smokeUp 1.8s ease-in-out infinite; }
+    @keyframes smokeUp {
+      0%,100% { transform: translateY(0) scaleX(1); opacity: .5; }
+      50% { transform: translateY(-10px) scaleX(1.05); opacity: .85; }
+    }
+
+    .swarm { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .vu-dot {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: #8d8aff; opacity: 0;
+      animation: hitServer 1.8s linear infinite;
+    }
+    .arena.is-warn .vu-dot { background: var(--warn); }
+    .arena.is-critical .vu-dot { background: var(--danger); animation-duration: 1s; }
+    @keyframes hitServer {
+      0% { opacity: 0; transform: translateY(-10px) scale(.4); }
+      15% { opacity: .9; }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.2); }
+    }
+
+    .scene-footer {
+      position: absolute; left: 18px; right: 18px; bottom: 14px;
+      display: flex; justify-content: space-between; gap: 10px; align-items: end; flex-wrap: wrap;
+    }
+    .status-line {
+      font-size: 12px; color: #9a9aaa;
+    }
+    .status-line strong { color: #fff; }
+    .progress {
+      width: min(260px, 100%); height: 6px; border-radius: 999px;
+      background: rgba(255,255,255,.08); overflow: hidden;
+    }
+    .progress i {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width .25s linear, background .3s ease;
+    }
+    .arena.is-warn .progress i { background: linear-gradient(90deg, var(--warn), #ff9f3c); }
+    .arena.is-critical .progress i { background: linear-gradient(90deg, var(--danger), #ff8a9a); }
+
+    /* Benefits */
+    .benefits { padding: 64px 0; }
+    .benefits h2 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -.035em;
+    }
+    .benefits .intro { margin: 12px 0 0; color: var(--muted); max-width: 48ch; line-height: 1.5; }
+    .benefit-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .benefit {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease, border-color .25s ease;
+    }
+    .benefit.in { opacity: 1; transform: translateY(0); }
+    .benefit:hover { border-color: rgba(92,88,255,.4); }
+    .benefit .ico {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: rgba(27,23,255,.16); color: #aaa8ff;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin-bottom: 16px;
+    }
+    .benefit h3 {
+      margin: 0; font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px; letter-spacing: -.02em;
+    }
+    .benefit p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    .cta-band {
+      margin: 10px 0 70px;
+      padding: 28px;
+      border-radius: 24px;
+      border: 1px solid rgba(27,23,255,.3);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(27,23,255,.25), transparent 40%),
+        linear-gradient(135deg, rgba(27,23,255,.12), rgba(255,255,255,.03));
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+    }
+    .cta-band h2 {
+      margin: 0; font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 3.5vw, 34px); letter-spacing: -.03em;
+    }
+    .cta-band p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 22px 0 34px;
+      color: #7d7d8c; font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      .robot-stage { min-height: 280px; }
+      .nav-links { display: none; }
+      .benefit-grid { grid-template-columns: 1fr; }
+      .racks { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .rack { height: 120px; }
+      .arena { min-height: 300px; }
+    }
+    @media (max-width: 520px) {
+      .container { width: min(var(--max), calc(100% - 18px)); }
+      .scene-card { padding: 12px; border-radius: 20px; }
+      .racks { inset: 12px 12px 64px; }
+      .rack { height: 100px; }
+      .hero-actions .btn { width: 100%; }
+      .cta-band { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="{{ url_for('main.index') }}">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Zentriks">
+        <span>Zentriks</span>
+      </a>
+      <div class="nav-links">
+        <a href="{{ url_for('main.index') }}">Inicio</a>
+        <a href="#escena">Stress en vivo</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="{{ url_for('main.contactos') }}">Demo</a>
+      </div>
+      <a class="btn btn-primary" href="{{ url_for('main.contactos') }}">Solicitar demo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <div class="eyebrow">Zentrik Performance</div>
+        <h1>El robot que pone tu plataforma al límite <em>antes que tus clientes.</em></h1>
+        <p class="lead">Zentrik Performance simula miles de usuarios virtuales, encuentra el punto de quiebre y deja evidencia para decidir capacity con certeza.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#escena">Ver saturación ↗</a>
+          <a class="btn btn-ghost" href="{{ url_for('main.contactos') }}">Agendar demo</a>
+        </div>
+      </div>
+
+      <div class="robot-stage" aria-label="Robot Zentrik Performance">
+        <div class="robot" aria-hidden="true">
+          <div class="robot-antena"></div>
+          <div class="robot-head"><div class="robot-visor"></div></div>
+          <div class="robot-arm l"></div>
+          <div class="robot-arm r"></div>
+          <div class="robot-body"></div>
+          <div class="robot-leg l"></div>
+          <div class="robot-leg r"></div>
+        </div>
+        <div class="robot-tag">
+          <span><strong>Zentrik</strong> · agente de stress</span>
+          <span>Live Room ready</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene-section" id="escena">
+      <div class="container">
+        <div class="scene-card">
+          <div class="scene-head">
+            <h2>3.000 usuarios virtuales. El servidor no aguanta.</h2>
+            <div class="vu-chip" id="vuChip"><span>VU activos</span><b id="vuCount">0</b></div>
+          </div>
+
+          <div class="arena" id="arena" aria-label="Animación de saturación de servidores">
+            <div class="swarm" id="swarm"></div>
+            <div class="racks" id="racks">
+              <div class="rack" style="--tilt:-6deg"><span class="led"></span><span class="label">NODE-01</span></div>
+              <div class="rack" style="--tilt:4deg"><span class="led"></span><span class="label">NODE-02</span></div>
+              <div class="rack" style="--tilt:-3deg"><span class="led"></span><span class="label">API-PAY</span></div>
+              <div class="rack" style="--tilt:7deg"><span class="led"></span><span class="label">DB-01</span></div>
+            </div>
+            <div class="smoke"></div>
+            <div class="scene-footer">
+              <div class="status-line" id="statusLine">Carga controlada · <strong>estable</strong></div>
+              <div class="progress"><i id="progressFill"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits container" id="beneficios">
+      <div class="eyebrow">Por qué stress testing</div>
+      <h2>Beneficios que se ven en sala, no en un PDF.</h2>
+      <p class="intro">Zentrik Performance convierte la duda de capacity en una prueba visible: journey real, presión medible y evidencia compartida.</p>
+
+      <div class="benefit-grid">
+        <article class="benefit" data-reveal>
+          <div class="ico">01</div>
+          <h3>Encuentra el quiebre real</h3>
+          <p>Sube la presión por escalones hasta ver dónde se degrada el flujo crítico — checkout, login, pagos o inscripción.</p>
+        </article>
+        <article class="benefit" data-reveal>
+          <div class="ico">02</div>
+          <h3>Evidencia en vivo</h3>
+          <p>Cliente y equipo miran la misma sesión: cargas, estados y capturas mientras ocurre, no al día siguiente.</p>
+        </article>
+        <article class="benefit" data-reveal>
+          <div class="ico">03</div>
+          <h3>Usuarios virtuales reales</h3>
+          <p>Cada robot recorre tu journey: abre, entra, elige, paga y valida. Si falla, deja foto del momento.</p>
+        </article>
+        <article class="benefit" data-reveal>
+          <div class="ico">04</div>
+          <h3>Decisiones de capacity</h3>
+          <p>Justifica inversión en infraestructura con datos observables, no con opiniones de reunión.</p>
+        </article>
+        <article class="benefit" data-reveal>
+          <div class="ico">05</div>
+          <h3>Control, no caos</h3>
+          <p>Ventana, perfiles y límites acordados. El objetivo es aprender con control antes de la campaña.</p>
+        </article>
+        <article class="benefit" data-reveal>
+          <div class="ico">06</div>
+          <h3>Lectura comercial clara</h3>
+          <p>Hallazgos accionables: qué falló, a partir de cuántos VU y qué reforzar antes del peak de demanda.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-band">
+        <div>
+          <h2>¿Listo para ver tu plataforma bajo presión?</h2>
+          <p>Agenda una demo de Zentrik Performance y observa el Live Room en acción.</p>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('main.contactos') }}">Solicitar demo ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Zentriks · Zentrik Performance · stress &amp; performance</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+    // Destruction animation loop
+    const arena = document.getElementById('arena');
+    const racks = [...document.querySelectorAll('.rack')];
+    const swarm = document.getElementById('swarm');
+    const vuCount = document.getElementById('vuCount');
+    const vuChip = document.getElementById('vuChip');
+    const statusLine = document.getElementById('statusLine');
+    const progressFill = document.getElementById('progressFill');
+
+    const phases = [
+      { vu: 400,  state: '',           msg: 'Carga controlada · <strong>estable</strong>', pct: 13 },
+      { vu: 900,  state: '',           msg: 'Tráfico subiendo · <strong>sin síntomas</strong>', pct: 30 },
+      { vu: 1500, state: 'is-warn',    msg: 'Latencia al alza · <strong>degradando</strong>', pct: 50 },
+      { vu: 2200, state: 'is-warn',    msg: 'API de pago lenta · <strong>alerta</strong>', pct: 73 },
+      { vu: 3000, state: 'is-critical',msg: '3.000 VU · <strong>servidores saturados</strong>', pct: 100 },
+    ];
+
+    let phase = 0;
+    let dots = 0;
+
+    function spawnDots(n) {
+      swarm.innerHTML = '';
+      for (let i = 0; i < n; i++) {
+        const d = document.createElement('div');
+        d.className = 'vu-dot';
+        const x = 8 + Math.random() * 84;
+        d.style.left = x + '%';
+        d.style.top = (4 + Math.random() * 20) + '%';
+        d.style.setProperty('--dx', ((50 - x) * 1.2) + 'px');
+        d.style.setProperty('--dy', (120 + Math.random() * 160) + 'px');
+        d.style.animationDelay = (Math.random() * 1.4) + 's';
+        swarm.appendChild(d);
+      }
+    }
+
+    function applyPhase(p) {
+      arena.classList.remove('is-warn', 'is-critical');
+      vuChip.classList.remove('is-warn', 'is-critical');
+      if (p.state) {
+        arena.classList.add(p.state);
+        vuChip.classList.add(p.state);
+      }
+
+      // animate counter
+      const target = p.vu;
+      const start = Number(vuCount.textContent.replace(/\./g, '')) || 0;
+      const t0 = performance.now();
+      const dur = 700;
+      function tick(now) {
+        const k = Math.min(1, (now - t0) / dur);
+        const val = Math.round(start + (target - start) * k);
+        vuCount.textContent = val.toLocaleString('es-CL');
+        if (k < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      statusLine.innerHTML = p.msg;
+      progressFill.style.width = p.pct + '%';
+
+      racks.forEach((r, idx) => {
+        r.classList.remove('is-stress', 'is-down');
+        if (p.vu >= 1500) r.classList.add('is-stress');
+        if (p.vu >= 2200 && idx >= 2) r.classList.add('is-down');
+        if (p.vu >= 3000) r.classList.add('is-down');
+      });
+
+      const density = p.vu >= 3000 ? 42 : p.vu >= 1500 ? 28 : 14;
+      spawnDots(density);
+    }
+
+    applyPhase(phases[0]);
+    setInterval(() => {
+      phase = (phase + 1) % phases.length;
+      if (phase === 0) {
+        racks.forEach(r => r.classList.remove('is-stress', 'is-down'));
+      }
+      applyPhase(phases[phase]);
+    }, 2400);
+  </script>
+</body>
+</html>

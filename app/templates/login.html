@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login Administrador · Leucode.IA</title>
+  <title>Login Administrador · Zentriks</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
 
   <!-- Tailwind + Font Awesome -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -162,13 +163,15 @@
       <!-- Logo + vuelta al inicio -->
       <div class="text-center mb-8">
         <a href="{{ url_for('main.index') }}" class="inline-flex flex-col items-center gap-3 group">
-          <div class="ecg-logo w-16 h-16 rounded-2xl flex items-center justify-center shadow-xl" style="background: linear-gradient(135deg, #2f5dff, #1737b8);">
-            <svg viewBox="0 0 32 32" class="w-10 h-10" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path class="ecg-line" d="M2 16 L8 16 L10 10 L14 22 L18 6 L22 20 L24 16 L30 16"/>
-            </svg>
-          </div>
+          <img
+            src="{{ url_for('static', filename='logo.png') }}"
+            alt="Zentriks"
+            class="ecg-logo h-16 w-auto drop-shadow-xl"
+            width="160"
+            height="64"
+          >
           <div>
-            <div class="text-2xl font-extrabold text-gray-900">Leucode<span class="shine">.IA</span></div>
+            <div class="text-2xl font-extrabold text-gray-900">Zentriks</div>
             <div class="text-xs text-medical-600 font-semibold tracking-widest uppercase">Panel administrativo</div>
           </div>
         </a>
@@ -218,7 +221,7 @@
             </label>
             <div class="relative">
               {{ form.username(class="input-field w-full pl-4 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-medical-500 focus:ring-2 focus:ring-medical-200 focus:outline-none text-gray-900",
-                               id="username", placeholder="admin o correo@leucode.ia") }}
+                               id="username", placeholder="admin o correo@zentriks.cl") }}
             </div>
             {% if form.username.errors %}
               <p class="mt-1 text-xs text-rose-600"><i class="fas fa-circle-exclamation mr-1"></i>{{ form.username.errors[0] }}</p>
@@ -279,7 +282,7 @@
           Volver al sitio público
         </a>
         <p class="mt-3 text-xs text-gray-400">
-          © {{ config.STORE_NAME or 'Leucode.IA' }} · Panel administrativo
+          © {{ config.STORE_NAME or 'Zentriks' }} · Panel administrativo
         </p>
       </div>
     </div>

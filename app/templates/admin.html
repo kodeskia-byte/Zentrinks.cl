@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dashboard · Leucode.IA</title>
+<title>Dashboard · Zentriks</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,13 +53,15 @@
 <header class="relative z-20 bg-white/80 backdrop-blur-lg border-b border-medical-100 sticky top-0">
   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
     <a href="{{ url_for('main.index') }}" class="flex items-center gap-3 group">
-      <div class="ecg-logo w-10 h-10 rounded-xl flex items-center justify-center shadow-md" style="background: linear-gradient(135deg, #2f5dff, #1737b8);">
-        <svg viewBox="0 0 32 32" class="w-7 h-7" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 16 L8 16 L10 10 L14 22 L18 6 L22 20 L24 16 L30 16"/>
-        </svg>
-      </div>
+      <img
+        src="{{ url_for('static', filename='logo.png') }}"
+        alt="Zentriks"
+        class="h-10 w-auto"
+        width="120"
+        height="40"
+      >
       <div>
-        <div class="font-extrabold text-gray-900 leading-tight">Leucode<span class="text-medical-600">.IA</span></div>
+        <div class="font-extrabold text-gray-900 leading-tight">Zentriks</div>
         <div class="text-[10px] text-medical-600 font-semibold tracking-widest uppercase">Dashboard admin</div>
       </div>
     </a>
@@ -319,7 +322,7 @@
   <p id="noResults" class="hidden text-center text-gray-400 py-8"><i class="fas fa-search"></i> Sin resultados para tu búsqueda.</p>
 
   <footer class="mt-12 text-center text-xs text-gray-400">
-    © {{ config.STORE_NAME or 'Leucode.IA' }} · Panel administrativo
+    © {{ config.STORE_NAME or 'Zentriks' }} · Panel administrativo
   </footer>
 </section>
 

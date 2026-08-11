@@ -11,6 +11,9 @@ migrate = Migrate()
 def create_app():
     app = Flask(__name__)
     app.config.from_object("config")
+    # Evita servir templates viejos cuando debug está off
+    app.config["TEMPLATES_AUTO_RELOAD"] = True
+    app.jinja_env.auto_reload = True
 
     # Crea tablas en el primer boot (útil en Render con SQLite / Postgres limpio)
     db.init_app(app)

@@ -383,6 +383,8 @@
     .hero-intro .reveal {
       opacity: 0;
       transform: translateY(22px);
+      filter: none;
+      transition: none;
       animation: heroRise .85s cubic-bezier(.2,.8,.2,1) forwards;
     }
     .hero-intro .reveal:nth-child(1) { animation-delay: .08s; }
@@ -1637,9 +1639,180 @@
       .card:hover { transform: none; }
     }
 
-    /* Scroll reveal */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .fs-hint {
+      position: fixed; right: 16px; bottom: 16px; z-index: 80;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(5,5,7,.78);
+      backdrop-filter: blur(10px);
+      color: #bdbdca; font-size: 11px; font-weight: 700;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    .fs-hint kbd {
+      display: inline-grid; place-items: center;
+      min-width: 22px; height: 22px; padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 12px;
+    }
+    .fs-hint.is-hidden { opacity: 0; }
+    :fullscreen,
+    :-webkit-full-screen { background: #07070b; }
+    :fullscreen .fs-hint,
+    :-webkit-full-screen .fs-hint { opacity: 1; }
+
+    /* Scroll reveal + section motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      filter: blur(4px);
+      transition:
+        opacity .8s cubic-bezier(.2,.8,.2,1),
+        transform .8s cubic-bezier(.2,.8,.2,1),
+        filter .7s ease;
+      transition-delay: var(--d, 0ms);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+    .reveal-left { transform: translateX(-36px); }
+    .reveal-right { transform: translateX(36px); }
+    .reveal-scale { transform: translateY(18px) scale(.94); }
+    .reveal-left.visible,
+    .reveal-right.visible { transform: translateX(0); }
+    .reveal-scale.visible { transform: translateY(0) scale(1); }
+
+    .section::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: min(220px, 40%);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(92,88,255,.45), transparent);
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
+      transition: transform .9s cubic-bezier(.2,.8,.2,1) .15s;
+      pointer-events: none;
+      opacity: .7;
+    }
+    .section.is-in::after { transform: translateX(-50%) scaleX(1); }
+    .section.is-in .eyebrow::before {
+      animation: eyebrowDraw .7s ease forwards;
+    }
+    @keyframes eyebrowDraw {
+      from { width: 0; opacity: 0; }
+      to { width: 28px; opacity: 1; }
+    }
+
+    .stagger > .reveal:nth-child(1) { --d: 0ms; }
+    .stagger > .reveal:nth-child(2) { --d: 80ms; }
+    .stagger > .reveal:nth-child(3) { --d: 160ms; }
+    .stagger > .reveal:nth-child(4) { --d: 240ms; }
+    .stagger > .reveal:nth-child(5) { --d: 320ms; }
+    .stagger > .reveal:nth-child(6) { --d: 400ms; }
+    .stagger > .reveal:nth-child(7) { --d: 480ms; }
+    .stagger > .reveal:nth-child(8) { --d: 560ms; }
+
+    .problem-list:not(.is-in) .problem-item { opacity: 0; }
+    .problem-list.is-in .problem-item {
+      animation: itemSlide .55s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .problem-list.is-in .problem-item:nth-child(1) { animation-delay: .05s; }
+    .problem-list.is-in .problem-item:nth-child(2) { animation-delay: .16s; }
+    .problem-list.is-in .problem-item:nth-child(3) { animation-delay: .27s; }
+    @keyframes itemSlide {
+      from { opacity: 0; transform: translateX(-16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .journey:not(.is-in) .journey-step { opacity: 0; }
+    .journey.is-in .journey-step {
+      animation: stepPop .55s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .journey.is-in .journey-step:nth-child(1) { animation-delay: .05s; }
+    .journey.is-in .journey-step:nth-child(2) { animation-delay: .12s; }
+    .journey.is-in .journey-step:nth-child(3) { animation-delay: .19s; }
+    .journey.is-in .journey-step:nth-child(4) { animation-delay: .26s; }
+    .journey.is-in .journey-step:nth-child(5) { animation-delay: .33s; }
+    @keyframes stepPop {
+      from { opacity: 0; transform: translateY(18px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .event-feed:not(.is-in) .event-row { opacity: 0; }
+    .event-feed.is-in .event-row {
+      animation: feedIn .45s ease both;
+    }
+    .event-feed.is-in .event-row:nth-child(1) { animation-delay: .05s; }
+    .event-feed.is-in .event-row:nth-child(2) { animation-delay: .12s; }
+    .event-feed.is-in .event-row:nth-child(3) { animation-delay: .19s; }
+    .event-feed.is-in .event-row:nth-child(4) { animation-delay: .26s; }
+    .event-feed.is-in .event-row:nth-child(5) { animation-delay: .33s; }
+    @keyframes feedIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .faq:not(.is-in) .faq-item { opacity: 0; }
+    .faq.is-in .faq-item {
+      animation: faqIn .5s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .faq.is-in .faq-item:nth-child(1) { animation-delay: .04s; }
+    .faq.is-in .faq-item:nth-child(2) { animation-delay: .12s; }
+    .faq.is-in .faq-item:nth-child(3) { animation-delay: .2s; }
+    .faq.is-in .faq-item:nth-child(4) { animation-delay: .28s; }
+    @keyframes faqIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .infra-map.is-in .cloud-node.left { animation: nodeInL .7s cubic-bezier(.2,.8,.2,1) both; }
+    .infra-map.is-in .cloud-node.right { animation: nodeInR .7s cubic-bezier(.2,.8,.2,1) .12s both; }
+    .infra-map.is-in .route-line { animation: routeGlow 1.2s ease .2s both; }
+    @keyframes nodeInL {
+      from { opacity: 0; transform: translateX(-24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes nodeInR {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes routeGlow {
+      from { opacity: .2; filter: saturate(.5); }
+      to { opacity: 1; filter: saturate(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .reveal-left,
+      .reveal-right,
+      .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+      .section::after,
+      .problem-list.is-in .problem-item,
+      .journey.is-in .journey-step,
+      .event-feed.is-in .event-row,
+      .faq.is-in .faq-item,
+      .infra-map.is-in .cloud-node.left,
+      .infra-map.is-in .cloud-node.right,
+      .infra-map.is-in .route-line {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .hero-intro .reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
 
     @media (max-width: 980px) {
       .nav-links { display: none; }
@@ -2291,7 +2464,7 @@
           </div>
         </div>
 
-        <div class="live-room reveal" id="liveRoom" aria-label="Vista conceptual de Stress Live Room — plataforma bajo saturación">
+        <div class="live-room reveal reveal-scale" id="liveRoom" aria-label="Vista conceptual de Stress Live Room — plataforma bajo saturación">
           <div class="panel-tabs" id="panelTabs" aria-label="Vistas Live Room">
             <button type="button" class="active" data-panel="live">Sesión</button>
             <button type="button" data-panel="journey">Journey</button>
@@ -2484,19 +2657,19 @@
 
     <section class="section problem-section" id="producto">
       <div class="container grid-2">
-        <div class="reveal">
+        <div class="reveal reveal-left">
           <div class="eyebrow">El problema</div>
           <h2>Cuando llega la hora punta, las opiniones no sirven.</h2>
           <p class="section-copy">Campañas, pagos e inscripciones concentran demanda. Sin una prueba controlada, capacity es una apuesta. Zentriks la convierte en evidencia.</p>
 
-          <div class="problem-list">
+          <div class="problem-list" data-anim>
             <div class="problem-item"><i></i><span>Campañas, inscripciones, pagos o aperturas concentran demanda en minutos.</span></div>
             <div class="problem-item"><i></i><span>“En staging anduvo” no garantiza lo que ocurrirá en horario punta.</span></div>
             <div class="problem-item"><i></i><span>Sin evidencia compartida, la reunión termina llena de hipótesis.</span></div>
           </div>
         </div>
 
-        <div class="quote-panel reveal">
+        <div class="quote-panel reveal reveal-right">
           <div class="big-q">“</div>
           <blockquote>La hora punta no avisa. La duda sí cuesta.</blockquote>
           <small>Zentriks convierte incertidumbre en una prueba visible y medible.</small>
@@ -2510,8 +2683,8 @@
         <h2 class="reveal">Un usuario virtual. Tu journey real. Presión medible.</h2>
         <p class="section-copy reveal">Un usuario virtual recorre el mismo camino que una persona real: abre, entra, elige, paga o guarda y sale. En cada paso mide tiempo, valida señales y, si algo falla, deja evidencia.</p>
 
-        <div class="journey-panel reveal">
-          <div class="journey">
+        <div class="journey-panel reveal reveal-scale">
+          <div class="journey" data-anim>
             <div class="journey-step"><b>01 · abrir</b><strong>Home</strong><span>Disponibilidad inicial</span></div>
             <div class="journey-step"><b>02 · entrar</b><strong>Login</strong><span>Autenticación</span></div>
             <div class="journey-step"><b>03 · elegir</b><strong>Flujo crítico</strong><span>Navegación real</span></div>
@@ -2534,29 +2707,29 @@
         <h2 class="reveal">La presión que necesitas, controlada.</h2>
         <p class="section-copy reveal">No existe una sola forma de hacer stress. Elegimos el perfil de carga según el comportamiento real que quieres validar.</p>
 
-        <div class="grid-4" style="margin-top:46px">
-          <article class="card load-card reveal">
+        <div class="grid-4 stagger" style="margin-top:46px">
+          <article class="card load-card reveal reveal-scale">
             <div class="icon">↗</div>
             <h3>Carga escalonada</h3>
             <p>Sube por peldaños para encontrar con precisión dónde comienza la degradación o el quiebre.</p>
             <div class="load-visual"><div class="profile-line"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 46 H22 V36 H45 V26 H68 V16 H100 V7" /></svg></div></div>
           </article>
 
-          <article class="card load-card reveal">
+          <article class="card load-card reveal reveal-scale">
             <div class="icon">━</div>
             <h3>Carga constante</h3>
             <p>Mantiene un ritmo sostenido para observar comportamiento en un horario punta prolongado.</p>
             <div class="load-visual"><div class="profile-line"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 30 H100" /></svg></div></div>
           </article>
 
-          <article class="card load-card reveal">
+          <article class="card load-card reveal reveal-scale">
             <div class="icon">⚡</div>
             <h3>Carga súbita</h3>
             <p>Aplica un golpe fuerte en poco tiempo para simular aperturas, campañas o eventos de alta demanda.</p>
             <div class="load-visual"><div class="profile-line"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 45 H40 L48 7 H63 L70 45 H100" /></svg></div></div>
           </article>
 
-          <article class="card load-card reveal">
+          <article class="card load-card reveal reveal-scale">
             <div class="icon">⌁</div>
             <h3>Carga en rampa</h3>
             <p>Incrementa suavemente la presión para ver cómo se degrada el sistema a medida que aumenta la concurrencia.</p>
@@ -2574,7 +2747,7 @@
         <h2 class="reveal">Tráfico realista desde la nube.</h2>
         <p class="section-copy reveal">Hasta ~100 sondas en AWS pueden generar tráfico controlado hacia tu sistema, en Chile u otro cloud, simulando concurrencia sin cargar la infraestructura de oficina del cliente.</p>
 
-        <div class="infra-map reveal">
+        <div class="infra-map reveal" data-anim>
           <div class="cloud-node left"><strong>AWS · Generadores</strong><span>Hasta ~100 sondas de carga</span></div>
           <div class="route-line"><i class="packet"></i><i class="packet"></i><i class="packet"></i></div>
           <div class="cloud-node right"><strong>Sistema del cliente</strong><span>Data center / cloud / SaaS</span></div>
@@ -2590,7 +2763,7 @@
         <p class="section-copy reveal">Stress Live Room reúne al cliente y al equipo  en una misma vista para seguir la sesión, entender cada escalón y capturar evidencia mientras ocurre.</p>
 
         <div class="live-stage">
-          <div class="live-screen reveal">
+          <div class="live-screen reveal reveal-left">
             <div class="live-screen-head">
               <strong>Stress Live Room · Sesión #ZP-024</strong>
               <span class="live-badge">● EN VIVO</span>
@@ -2600,7 +2773,7 @@
               <div class="stage-block"><span>Journey</span><strong>05 pasos</strong></div>
               <div class="stage-block"><span>Tiempo</span><strong>08:42</strong></div>
             </div>
-            <div class="event-feed">
+            <div class="event-feed" data-anim>
               <div class="event-row"><span>00:01:12</span><strong>Escalón 01 finalizado · 4.000 usuarios</strong><em>OK</em></div>
               <div class="event-row"><span>00:03:44</span><strong>Login P95 supera umbral objetivo</strong><em>OBS</em></div>
               <div class="event-row"><span>00:05:18</span><strong>Captura guardada en paso “Confirmación”</strong><em>EVIDENCIA</em></div>
@@ -2609,12 +2782,12 @@
             </div>
           </div>
 
-          <div class="benefit-stack">
-            <div class="card benefit-card reveal"><div class="tiny-icon">◉</div><div><h3>Evidencia en tiempo real</h3><p>Estados, cargas, métricas y capturas mientras la sesión está ocurriendo.</p></div></div>
-            <div class="card benefit-card reveal"><div class="tiny-icon">⇄</div><div><h3>Sala compartida</h3><p>Cliente  observan la misma prueba sin depender de relatos posteriores.</p></div></div>
-            <div class="card benefit-card reveal"><div class="tiny-icon">⌛</div><div><h3>Cronómetro por journey</h3><p>Lectura paso a paso del comportamiento del flujo crítico.</p></div></div>
-            <div class="card benefit-card reveal"><div class="tiny-icon">✦</div><div><h3>Control operativo</h3><p>Comentarios por escalón y contexto de lo que está ocurriendo en cada etapa.</p></div></div>
-            <a class="btn btn-primary reveal" href="/ventas/zentrik-performance?sim=1">Ver simulación Live Room ↗</a>
+          <div class="benefit-stack stagger">
+            <div class="card benefit-card reveal reveal-right"><div class="tiny-icon">◉</div><div><h3>Evidencia en tiempo real</h3><p>Estados, cargas, métricas y capturas mientras la sesión está ocurriendo.</p></div></div>
+            <div class="card benefit-card reveal reveal-right"><div class="tiny-icon">⇄</div><div><h3>Sala compartida</h3><p>Cliente  observan la misma prueba sin depender de relatos posteriores.</p></div></div>
+            <div class="card benefit-card reveal reveal-right"><div class="tiny-icon">⌛</div><div><h3>Cronómetro por journey</h3><p>Lectura paso a paso del comportamiento del flujo crítico.</p></div></div>
+            <div class="card benefit-card reveal reveal-right"><div class="tiny-icon">✦</div><div><h3>Control operativo</h3><p>Comentarios por escalón y contexto de lo que está ocurriendo en cada etapa.</p></div></div>
+            <a class="btn btn-primary reveal" href="{{ url_for('main.contactos') }}">Ver simulación Live Room ↗</a>
           </div>
         </div>
       </div>
@@ -2625,12 +2798,12 @@
         <div class="eyebrow reveal">Ciclo comercial</div>
         <h2 class="reveal">Del diagnóstico a la evidencia, en un ciclo claro.</h2>
 
-        <div class="timeline">
-          <div class="card reveal"><div class="number">01</div><h3>Factibilidad</h3><p>Entendemos el flujo crítico, restricciones y objetivo de la prueba.</p></div>
-          <div class="card reveal"><div class="number">02</div><h3>Plan de carga</h3><p>Definimos perfil, volúmenes, escalones y ventana de ejecución.</p></div>
-          <div class="card reveal"><div class="number">03</div><h3>Stress</h3><p>Ejecutamos el journey con usuarios virtuales bajo presión controlada.</p></div>
-          <div class="card reveal"><div class="number">04</div><h3>Análisis</h3><p>Opcionalmente cruzamos stress con observabilidad como New Relic o APM.</p></div>
-          <div class="card reveal"><div class="number">05</div><h3>Entrega</h3><p>Hallazgos accionables, evidencias y lectura del punto de degradación o quiebre.</p></div>
+        <div class="timeline stagger">
+          <div class="card reveal reveal-scale"><div class="number">01</div><h3>Factibilidad</h3><p>Entendemos el flujo crítico, restricciones y objetivo de la prueba.</p></div>
+          <div class="card reveal reveal-scale"><div class="number">02</div><h3>Plan de carga</h3><p>Definimos perfil, volúmenes, escalones y ventana de ejecución.</p></div>
+          <div class="card reveal reveal-scale"><div class="number">03</div><h3>Stress</h3><p>Ejecutamos el journey con usuarios virtuales bajo presión controlada.</p></div>
+          <div class="card reveal reveal-scale"><div class="number">04</div><h3>Análisis</h3><p>Opcionalmente cruzamos stress con observabilidad como New Relic o APM.</p></div>
+          <div class="card reveal reveal-scale"><div class="number">05</div><h3>Entrega</h3><p>Hallazgos accionables, evidencias y lectura del punto de degradación o quiebre.</p></div>
         </div>
       </div>
     </section>
@@ -2640,13 +2813,13 @@
         <div class="eyebrow reveal">Para quién</div>
         <h2 class="reveal">Donde un peak de demanda puede convertirse en una decisión crítica.</h2>
 
-        <div class="grid-3 segments">
-          <div class="card segment-card reveal"><span class="segment-tag">E-commerce</span><h3>Campañas y checkout</h3><p>Valida demanda alta antes de una campaña, apertura o evento comercial.</p></div>
-          <div class="card segment-card reveal"><span class="segment-tag">Educación</span><h3>Inscripciones y portales</h3><p>Prueba ventanas críticas donde miles de usuarios intentan entrar al mismo tiempo.</p></div>
-          <div class="card segment-card reveal"><span class="segment-tag">Finanzas</span><h3>Banca y pagos</h3><p>Mide comportamiento bajo horarios punta en operaciones sensibles.</p></div>
-          <div class="card segment-card reveal"><span class="segment-tag">SLA</span><h3>Sistemas críticos</h3><p>Obtén evidencia de capacidad para servicios con exigencias de disponibilidad.</p></div>
-          <div class="card segment-card reveal"><span class="segment-tag">Capacity</span><h3>Decisiones de inversión</h3><p>Justifica ampliaciones de infraestructura con datos observables.</p></div>
-          <div class="card segment-card reveal"><span class="segment-tag">Operaciones</span><h3>Equipos TI</h3><p>Reduce la discusión teórica y lleva la conversación a resultados medibles.</p></div>
+        <div class="grid-3 segments stagger">
+          <div class="card segment-card reveal reveal-scale"><span class="segment-tag">E-commerce</span><h3>Campañas y checkout</h3><p>Valida demanda alta antes de una campaña, apertura o evento comercial.</p></div>
+          <div class="card segment-card reveal reveal-scale"><span class="segment-tag">Educación</span><h3>Inscripciones y portales</h3><p>Prueba ventanas críticas donde miles de usuarios intentan entrar al mismo tiempo.</p></div>
+          <div class="card segment-card reveal reveal-scale"><span class="segment-tag">Finanzas</span><h3>Banca y pagos</h3><p>Mide comportamiento bajo horarios punta en operaciones sensibles.</p></div>
+          <div class="card segment-card reveal reveal-scale"><span class="segment-tag">SLA</span><h3>Sistemas críticos</h3><p>Obtén evidencia de capacidad para servicios con exigencias de disponibilidad.</p></div>
+          <div class="card segment-card reveal reveal-scale"><span class="segment-tag">Capacity</span><h3>Decisiones de inversión</h3><p>Justifica ampliaciones de infraestructura con datos observables.</p></div>
+          <div class="card segment-card reveal reveal-scale"><span class="segment-tag">Operaciones</span><h3>Equipos TI</h3><p>Reduce la discusión teórica y lleva la conversación a resultados medibles.</p></div>
         </div>
       </div>
     </section>
@@ -2657,18 +2830,18 @@
         <h2 class="reveal">De nada sirve tu plataforma si se cae en la pasarela de pagos.</h2>
         <p class="section-copy reveal">Pruebas que terminan en decisiones, no en PDFs olvidados.</p>
 
-        <div class="grid-3" style="margin-top:44px">
-          <article class="card case-card reveal">
+        <div class="grid-3 stagger" style="margin-top:44px">
+          <article class="card case-card reveal reveal-scale">
             <span class="case-meta">Caso real / anonimizado #01</span>
             <h3>Portal de alta concurrencia</h3>
             <ul><li>Contexto del negocio</li><li>Journey probado + tipo de carga</li><li>Hallazgo principal</li><li>Decisión tomada por el cliente</li></ul>
           </article>
-          <article class="card case-card reveal">
+          <article class="card case-card reveal reveal-scale">
             <span class="case-meta">Caso real / anonimizado #02</span>
             <h3>Proceso de pago crítico</h3>
             <ul><li>Ventana crítica</li><li>Volumen acordado</li><li>Punto de degradación observado</li><li>Acción posterior</li></ul>
           </article>
-          <article class="card case-card reveal">
+          <article class="card case-card reveal reveal-scale">
             <span class="case-meta">Caso real / anonimizado #03</span>
             <h3>Campaña de alto tráfico</h3>
             <ul><li>Preparación previa</li><li>Perfil súbito / rampa</li><li>Evidencia obtenida</li><li>Resultado de capacity</li></ul>
@@ -2682,7 +2855,7 @@
         <div class="eyebrow reveal">FAQ</div>
         <h2 class="reveal">Preguntas antes de poner presión.</h2>
 
-        <div class="faq reveal">
+        <div class="faq reveal" data-anim>
           <div class="faq-item open">
             <button class="faq-btn"><span>¿Es lo mismo que monitoreo sintético?</span><span>+</span></button>
             <div class="faq-answer"><p>No. El monitoreo observa disponibilidad continua; Zentrik Performance genera demanda alta a propósito para encontrar límites de capacidad.</p></div>
@@ -2705,7 +2878,7 @@
 
     <section class="section" id="contacto">
       <div class="container">
-        <div class="final-cta reveal">
+        <div class="final-cta reveal reveal-scale">
           <div class="eyebrow">Siguiente paso</div>
           <h2>Reunion directa con el equipo de tecnologia.</h2>
           <p>Entra al portal comercial o pide una demo de Zentrik Performance.</p>
@@ -2717,6 +2890,8 @@
       </div>
     </section>
   </main>
+
+  <div class="fs-hint" id="fsHint" aria-hidden="true"><kbd>F</kbd> pantalla completa</div>
 
   <footer>
     <div class="container footer-row">
@@ -2732,6 +2907,47 @@
   </footer>
 
   <script>
+    // F → pantalla completa
+    (function () {
+      const hint = document.getElementById('fsHint');
+      const root = document.documentElement;
+
+      function isFs() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement);
+      }
+      function updateHint() {
+        if (!hint) return;
+        hint.innerHTML = isFs()
+          ? '<kbd>F</kbd> o <kbd>Esc</kbd> salir'
+          : '<kbd>F</kbd> pantalla completa';
+      }
+      async function toggleFs() {
+        try {
+          if (isFs()) {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          } else if (root.requestFullscreen) {
+            await root.requestFullscreen();
+          } else if (root.webkitRequestFullscreen) {
+            root.webkitRequestFullscreen();
+          }
+        } catch (_) { /* user gesture / policy */ }
+        updateHint();
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'f' && e.key !== 'F') return;
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+        e.preventDefault();
+        toggleFs();
+      });
+      document.addEventListener('fullscreenchange', updateHint);
+      document.addEventListener('webkitfullscreenchange', updateHint);
+      updateHint();
+      setTimeout(() => hint && hint.classList.add('is-hidden'), 6000);
+    })();
+
     const nav = document.getElementById('nav');
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.querySelectorAll('.nav-links a');
@@ -2752,13 +2968,43 @@
       });
     });
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.1 });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        if (entry.target.hasAttribute('data-anim')) {
+          entry.target.classList.add('is-in');
+        }
+        const nested = entry.target.querySelectorAll('[data-anim]');
+        nested.forEach(n => n.classList.add('is-in'));
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        sectionObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.18 });
+
+    if (reduceMotion) {
+      document.querySelectorAll('.reveal, [data-anim], main > .section').forEach(el => {
+        el.classList.add('visible', 'is-in');
+      });
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => {
+        if (el.closest('.hero-intro')) return;
+        revealObserver.observe(el);
+      });
+      document.querySelectorAll('[data-anim]').forEach(el => {
+        if (!el.classList.contains('reveal')) revealObserver.observe(el);
+      });
+      document.querySelectorAll('main > .section').forEach(el => sectionObserver.observe(el));
+    }
 
     const consoleEl = document.getElementById('stressConsole');
     const liveRoom = document.getElementById('liveRoom');

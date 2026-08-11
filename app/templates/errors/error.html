@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="robots" content="noindex" />
+  <title>{{ code }} — {{ title }} | Zentriks</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050507; --text: #f7f7fb; --muted: #a5a5b4;
+      --line: rgba(255,255,255,.12); --accent: #1B17FF;
+      --warn: #ffca61; --danger: #ff5b73; --ok: #43e0a0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(27,23,255,.22), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(255,91,115,.08), transparent 30%),
+        var(--bg);
+      display: grid; place-items: center;
+      padding: 24px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .card {
+      width: min(520px, 100%);
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: 0 30px 70px rgba(0,0,0,.35);
+    }
+    .code {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.35);
+      font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      color: #c9c8ff; margin-bottom: 10px;
+    }
+    .code.error-400 { color: #ffe2a0; border-color: rgba(255,202,97,.35); }
+    .code.error-404 { color: #c9c8ff; }
+    .code.error-500 { color: #ffb0bc; border-color: rgba(255,91,115,.4); }
+    h1 {
+      margin: 0; font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 5vw, 36px); letter-spacing: -.04em;
+    }
+    p { margin: 12px auto 0; max-width: 36ch; color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+    .robot-stage {
+      position: relative; height: 210px; margin: 18px auto 8px;
+      display: grid; place-items: center;
+    }
+    .aura {
+      position: absolute; width: 160px; height: 160px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(92,88,255,.25), transparent 70%);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    .error-500 .aura { background: radial-gradient(circle, rgba(255,91,115,.22), transparent 70%); }
+    .error-400 .aura { background: radial-gradient(circle, rgba(255,202,97,.2), transparent 70%); }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: .7; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    .robot {
+      width: 140px; aspect-ratio: 1; position: relative; z-index: 2;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .robot > div {
+      position: absolute; border: 2px solid rgba(255,255,255,.16);
+      background: linear-gradient(180deg, #1b1e2c, #0d0f16);
+    }
+    .head {
+      width: 54%; height: 34%; left: 23%; top: 12%;
+      border-radius: 18px 18px 14px 14px;
+    }
+    .visor {
+      position: absolute; left: 14%; right: 14%; top: 38%; height: 28%;
+      border-radius: 8px; border: 0;
+      background: linear-gradient(90deg, #1B17FF, #6b68ff);
+      box-shadow: 0 0 18px rgba(27,23,255,.55);
+      animation: visor 1.6s ease-in-out infinite;
+    }
+    .error-404 .visor {
+      background: linear-gradient(90deg, #5c58ff, #1B17FF);
+    }
+    .error-400 .visor {
+      background: linear-gradient(90deg, #ffb000, #ffe566);
+      box-shadow: 0 0 18px rgba(255,200,60,.5);
+    }
+    .error-500 .visor {
+      background: linear-gradient(90deg, #ff5b73, #ff8a9a);
+      box-shadow: 0 0 18px rgba(255,91,115,.55);
+      animation: visorGlitch .35s steps(2) infinite;
+    }
+    @keyframes visor {
+      0%,100% { filter: brightness(1); }
+      50% { filter: brightness(1.35); }
+    }
+    @keyframes visorGlitch {
+      0%,100% { transform: translateX(0); filter: brightness(1.1); }
+      50% { transform: translateX(1px); filter: brightness(1.4); }
+    }
+    .antena {
+      width: 6px; height: 16%; left: 48%; top: 0; border: 0;
+      background: #5c58ff; border-radius: 6px;
+    }
+    .antena::after {
+      content: ""; position: absolute; top: -7px; left: -4px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--ok); box-shadow: 0 0 12px rgba(67,224,160,.7);
+    }
+    .error-500 .antena::after { background: var(--danger); box-shadow: 0 0 12px rgba(255,91,115,.7); }
+    .error-400 .antena::after { background: var(--warn); box-shadow: 0 0 12px rgba(255,202,97,.7); }
+    .body {
+      width: 46%; height: 32%; left: 27%; top: 46%; border-radius: 14px;
+    }
+    .body::before {
+      content: "{{ code }}";
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px;
+      color: rgba(155,153,255,.95);
+    }
+    .error-500 .body::before { color: #ffb0bc; }
+    .error-400 .body::before { color: #ffe2a0; }
+    .arm {
+      width: 12%; height: 26%; top: 48%; border-radius: 10px;
+    }
+    .arm.l { left: 10%; transform: rotate(14deg); animation: armL 2.4s ease-in-out infinite; }
+    .arm.r { right: 10%; transform: rotate(-14deg); animation: armR 2.4s ease-in-out infinite; }
+    @keyframes armL { 50% { transform: rotate(-6deg) translateY(3px); } }
+    @keyframes armR { 50% { transform: rotate(6deg) translateY(3px); } }
+    .error-500 .arm.l { animation: armPanic .25s linear infinite; }
+    .error-500 .arm.r { animation: armPanicR .25s linear infinite; }
+    @keyframes armPanic { 50% { transform: rotate(-30deg); } }
+    @keyframes armPanicR { 50% { transform: rotate(30deg); } }
+    .leg {
+      width: 14%; height: 16%; top: 76%; border-radius: 8px; background: #151824;
+    }
+    .leg.l { left: 32%; }
+    .leg.r { right: 32%; }
+    .spark {
+      position: absolute; width: 4px; height: 4px; border-radius: 50%;
+      background: #ff8a9a; opacity: 0; z-index: 3;
+    }
+    .error-500 .spark {
+      animation: spark 1.2s ease-in-out infinite;
+      box-shadow: 0 0 8px rgba(255,91,115,.8);
+    }
+    .spark.s1 { left: 28%; top: 30%; animation-delay: 0s; }
+    .spark.s2 { right: 26%; top: 40%; animation-delay: .3s; }
+    .spark.s3 { left: 48%; top: 18%; animation-delay: .55s; }
+    @keyframes spark {
+      0%,100% { opacity: 0; transform: translateY(0); }
+      40% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-16px); }
+    }
+
+    .actions {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      margin-top: 22px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 18px; border-radius: 12px;
+      font-weight: 800; font-size: 13px;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #3a37ff); color: #fff;
+      box-shadow: 0 12px 28px rgba(27,23,255,.3);
+    }
+    .btn-ghost {
+      border-color: var(--line); color: #e8e8f0; background: rgba(255,255,255,.03);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 20px; font-size: 12px; color: #7d7d8c; font-weight: 700;
+    }
+    .brand img { height: 22px; width: auto; mix-blend-mode: lighten; }
+  </style>
+</head>
+<body class="error-{{ code }}">
+  <div class="card">
+    <div class="code error-{{ code }}">Error {{ code }}</div>
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+
+    <div class="robot-stage" aria-hidden="true">
+      <div class="aura"></div>
+      <div class="spark s1"></div>
+      <div class="spark s2"></div>
+      <div class="spark s3"></div>
+      <div class="robot">
+        <div class="antena"></div>
+        <div class="head"><div class="visor"></div></div>
+        <div class="arm l"></div>
+        <div class="arm r"></div>
+        <div class="body"></div>
+        <div class="leg l"></div>
+        <div class="leg r"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ url_for('main.index') }}">Ir al inicio</a>
+      <a class="btn btn-ghost" href="{{ url_for('main.contactos') }}">Solicitar demo</a>
+    </div>
+
+    <a class="brand" href="{{ url_for('main.index') }}">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="">
+      <span>Zentriks · Zentrik Performance</span>
+    </a>
+  </div>
+</body>
+</html>

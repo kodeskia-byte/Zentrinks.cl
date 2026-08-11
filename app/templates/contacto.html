@@ -7,6 +7,7 @@
   <meta name="description" content="Solicita una demo de Zentrik Performance: pruebas de stress con evidencia en vivo." />
   <title>Solicitar demo — Zentriks Stress Performance</title>
   <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+  {% include 'partials/analytics.html' %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -269,7 +270,7 @@
           <li><i></i><span>Evidencia compartida para decidir capacity</span></li>
         </ul>
         <div class="meta">
-          <div>Respuesta comercial · ventas@kodesk.cl</div>
+          <div>Respuesta comercial · hola@zentriks.cl</div>
           <div>WhatsApp · +{{ config.WHATSAPP_PHONE }}</div>
         </div>
       </section>
@@ -313,7 +314,7 @@
             {{ form.mensaje(id="mensaje", placeholder="Ej: checkout bajo campaña, inscripción, pagos en horario punta…") }}
           </div>
           <button class="btn" type="submit">Enviar solicitud ↗</button>
-          <p class="hint">Al enviar aceptas ser contactado por el equipo comercial de Zentriks.</p>
+          <p class="hint">Al enviar aceptas ser contactado por Zentriks y la <a href="{{ url_for('main.privacidad') }}" style="color:#b8b6ff">política de privacidad</a> · <a href="{{ url_for('main.terminos') }}" style="color:#b8b6ff">términos</a>.</p>
         </form>
       </section>
     </div>

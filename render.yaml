@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: zentriks
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Migraciones antes de levantar el nuevo servicio
+    preDeployCommand: flask db upgrade
+    startCommand: gunicorn run:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_APP
+        value: run.py
+      - key: SKIP_DB_CREATE_ALL
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: STORE_NAME
+        value: Zentriks
+      - key: WHATSAPP_PHONE
+        sync: false
+      - key: GA_MEASUREMENT_ID
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: zentriks-db
+          property: connectionString
+
+databases:
+  - name: zentriks-db
+    plan: free

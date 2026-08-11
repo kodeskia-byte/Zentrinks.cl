@@ -1,59 +1,56 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Kodesk Admin{% endblock %}</title>
-
-  <!-- Tailwind CDN -->
+  <title>{% block title %}Zentriks Admin{% endblock %}</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Fuente profesional -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="{{ url_for('static', filename='kodesk.png') }}">
-  <!-- Estilos base -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #0f172a;
-      color: #e2e8f0;
-    }
-    .btn {
-      @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-semibold transition;
-    }
-    .btn-primary {
-      @apply bg-blue-600 text-white hover:bg-blue-700;
-    }
-    .btn-ghost {
-      @apply bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700;
-    }
-    .card {
-      @apply bg-slate-900 border border-slate-800 rounded-xl shadow-lg;
-    }
+    body { font-family: 'Inter', system-ui, sans-serif; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-slate-950 text-slate-100 min-h-screen">
 
-  <!-- Header fijo -->
-  <header class="w-full bg-slate-900 border-b border-slate-800 py-4 px-6 flex items-center justify-between">
-    <a href="{{ url_for('main.index') }}" class="text-xl font-bold text-white">
-      Kodesk<span class="text-blue-400">.cl</span>
-    </a>
-    <nav class="hidden md:flex gap-6 text-sm text-slate-300">
-      <a href="{{ url_for('main.index') }}" class="hover:text-white">Inicio</a>
-      <a href="{{ url_for('admin.login') }}" class="hover:text-white">Admin</a>
-    </nav>
-  </header>
+  <nav class="bg-slate-900/80 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="{{ url_for('main.index') }}" class="flex items-center gap-2 font-semibold tracking-tight">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="h-8 w-auto" alt="Zentriks">
+        Zentriks
+      </a>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="{{ url_for('main.index') }}" class="text-slate-300 hover:text-white">Sitio</a>
+        <a href="{{ url_for('admin.dashboard') }}" class="text-slate-300 hover:text-white">Dashboard</a>
+        <a href="{{ url_for('admin.logout') }}" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25">Salir</a>
+      </div>
+    </div>
+  </nav>
 
-  <!-- Contenido dinámico -->
-  <main class="flex-grow">
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-6 space-y-2">
+          {% for category, message in messages %}
+            <div class="rounded-xl px-4 py-3 text-sm border
+              {% if category == 'success' %}border-emerald-500/30 bg-emerald-500/10 text-emerald-200
+              {% elif category in ['error','danger'] %}border-rose-500/30 bg-rose-500/10 text-rose-200
+              {% else %}border-sky-500/30 bg-sky-500/10 text-sky-200{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
     {% block content %}{% endblock %}
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-slate-900 border-t border-slate-800 py-6 text-center text-slate-500 text-sm">
-    © {{ config.STORE_NAME or "Kodesk.cl" }} ·  Todos los derechos reservados LEUCODE.IA®.
+  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+    © {{ config.STORE_NAME or "Zentriks" }} ·
+    <a href="{{ url_for('main.privacidad') }}" class="hover:text-slate-300">Privacidad</a> ·
+    <a href="{{ url_for('main.terminos') }}" class="hover:text-slate-300">Términos</a>
   </footer>
-
 </body>
 </html>

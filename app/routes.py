@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, flash, Response, make_response
 from .forms import ContactoForm
 from .models import db, ContactMessage
 
@@ -73,10 +73,20 @@ def beneficios():
     return render_template("beneficios.html")
 
 
+@main.route("/privacidad", methods=["GET"])
+def privacidad():
+    return render_template("privacidad.html")
+
+
+@main.route("/terminos", methods=["GET"])
+def terminos():
+    return render_template("terminos.html")
+
+
 @main.route("/servicios", methods=["GET"])
 def servicios():
-    form = ContactoForm()
-    return render_template("services.html", form=form)
+    """Legacy: redirige al home Zentriks (antes Kodesk)."""
+    return redirect(url_for("main.index"))
 
 
 @main.route("/ventas", methods=["GET"])
@@ -84,3 +94,46 @@ def servicios():
 def ventas():
     """Portal comercial: lleva a solicitar demo."""
     return redirect(url_for("main.contactos"))
+
+
+@main.route("/robots.txt", methods=["GET"])
+def robots_txt():
+    sitemap_url = url_for("main.sitemap_xml", _external=True)
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /admin\n"
+        "Disallow: /admin/\n"
+        f"Sitemap: {sitemap_url}\n"
+    )
+    return Response(body, mimetype="text/plain")
+
+
+@main.route("/sitemap.xml", methods=["GET"])
+def sitemap_xml():
+    pages = [
+        ("main.index", "1.0", "weekly"),
+        ("main.beneficios", "0.9", "weekly"),
+        ("main.contactos", "0.8", "monthly"),
+        ("main.privacidad", "0.3", "yearly"),
+        ("main.terminos", "0.3", "yearly"),
+    ]
+    urls = []
+    for endpoint, priority, changefreq in pages:
+        loc = url_for(endpoint, _external=True)
+        urls.append(
+            f"  <url>\n"
+            f"    <loc>{loc}</loc>\n"
+            f"    <changefreq>{changefreq}</changefreq>\n"
+            f"    <priority>{priority}</priority>\n"
+            f"  </url>"
+        )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
+    resp = make_response(xml)
+    resp.headers["Content-Type"] = "application/xml; charset=utf-8"
+    return resp

@@ -7,6 +7,7 @@
   <meta name="description" content="Beneficios de las pruebas de stress con Zentrik Performance: usuarios virtuales, evidencia en vivo y capacity con certeza." />
   <title>Beneficios — Zentrik Performance | Zentriks</title>
   <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+  {% include 'partials/analytics.html' %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1200,7 +1201,13 @@
   </main>
 
   <footer>
-    <div class="container">Zentriks · Zentrik Performance · stress &amp; performance</div>
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+      <span>Zentriks · Zentrik Performance</span>
+      <span>
+        <a href="{{ url_for('main.privacidad') }}" style="color:#9a9aaa;margin-right:12px">Privacidad</a>
+        <a href="{{ url_for('main.terminos') }}" style="color:#9a9aaa">Términos</a>
+      </span>
+    </div>
   </footer>
 
   <script>

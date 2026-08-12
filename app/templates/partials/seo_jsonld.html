@@ -1,0 +1,49 @@
+{# Datos estructurados para Google (Organization + Service) #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ url_for('main.index', _external=True) }}#organization",
+      "name": "Zentriks",
+      "url": "{{ url_for('main.index', _external=True) }}",
+      "logo": "{{ url_for('static', filename='logo.png', _external=True) }}",
+      "email": "hola@zentriks.cl",
+      "description": "Pruebas de carga, stress testing y performance testing con evidencia en vivo (Zentrik Performance).",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Chile"
+      },
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ url_for('main.index', _external=True) }}#website",
+      "url": "{{ url_for('main.index', _external=True) }}",
+      "name": "Zentriks",
+      "publisher": {
+        "@id": "{{ url_for('main.index', _external=True) }}#organization"
+      },
+      "inLanguage": "es-CL"
+    },
+    {
+      "@type": "Service",
+      "@id": "{{ url_for('main.index', _external=True) }}#service",
+      "name": "Zentrik Performance — Pruebas de carga y stress",
+      "serviceType": "Pruebas de carga, stress testing y performance testing",
+      "provider": {
+        "@id": "{{ url_for('main.index', _external=True) }}#organization"
+      },
+      "areaServed": "CL",
+      "description": "Simulamos miles de usuarios virtuales sobre tu journey real, medimos saturación y entregamos evidencia en Live Room para decidir capacity.",
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ url_for('main.contactos', _external=True) }}",
+        "availability": "https://schema.org/InStock",
+        "priceCurrency": "CLP"
+      }
+    }
+  ]
+}
+</script>

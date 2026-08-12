@@ -73,6 +73,18 @@ def beneficios():
     return render_template("beneficios.html")
 
 
+@main.route("/conoce-robots", methods=["GET"])
+def conoce_robots():
+    """Galería: conoce a los robots de Zentriks."""
+    return render_template("robots.html")
+
+
+@main.route("/peak", methods=["GET"])
+def peak():
+    """Escenarios de peak: universidades, bancos y Cyber Monday."""
+    return render_template("peak.html")
+
+
 @main.route("/privacidad", methods=["GET"])
 def privacidad():
     return render_template("privacidad.html")
@@ -104,6 +116,11 @@ def robots_txt():
         "Allow: /\n"
         "Disallow: /admin\n"
         "Disallow: /admin/\n"
+        "\n"
+        "User-agent: Googlebot\n"
+        "Allow: /\n"
+        "Disallow: /admin\n"
+        "\n"
         f"Sitemap: {sitemap_url}\n"
     )
     return Response(body, mimetype="text/plain")
@@ -114,6 +131,8 @@ def sitemap_xml():
     pages = [
         ("main.index", "1.0", "weekly"),
         ("main.beneficios", "0.9", "weekly"),
+        ("main.conoce_robots", "0.8", "monthly"),
+        ("main.peak", "0.9", "weekly"),
         ("main.contactos", "0.8", "monthly"),
         ("main.privacidad", "0.3", "yearly"),
         ("main.terminos", "0.3", "yearly"),

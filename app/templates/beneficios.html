@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#050507" />
-  <meta name="description" content="Beneficios de las pruebas de stress con Zentrik Performance: usuarios virtuales, evidencia en vivo y capacity con certeza." />
-  <title>Beneficios — Zentrik Performance | Zentriks</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Beneficios de las pruebas de carga y stress testing con Zentrik Performance: usuarios virtuales, evidencia en vivo y capacity con certeza." />
+  <title>Beneficios de pruebas de carga y stress | Zentrik Performance</title>
+  <link rel="canonical" href="{{ url_for('main.beneficios', _external=True) }}">
   <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
-  {% include 'partials/analytics.html' %}
+  {% include 'partials/analytics.html' ignore missing %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -965,6 +967,8 @@
         <a href="{{ url_for('main.index') }}">Inicio</a>
         <a href="#escena">Stress en vivo</a>
         <a href="#beneficios">Beneficios</a>
+        <a href="{{ url_for('main.peak') }}">Peak</a>
+        <a href="{{ url_for('main.conoce_robots') }}">Robots</a>
         <a href="{{ url_for('main.contactos') }}">Demo</a>
       </div>
       <a class="btn btn-primary" href="{{ url_for('main.contactos') }}">Solicitar demo</a>
